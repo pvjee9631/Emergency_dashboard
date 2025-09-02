@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>横浜市消防局 | 救急ダッシュボード ログイン</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-left">
+      <div class="logo">
+        <div class="logo-icon"><i class="fas fa-fire-extinguisher"></i></div>
+        <div class="logo-text">横浜市消防局</div>
+      </div>
+      <h2>救急活動ダッシュボード</h2>
+      <p>横浜市の救急出動データを分析・可視化するための専用ポータルです。</p>
+      
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <div>詳細なデータ分析と可視化</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="fas fa-clock"></i></div>
+          <div>リアルタイムの出動状況</div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <div>地域別統計情報</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="login-right">
+      <div class="login-card">
+        <h1>救急ダッシュボード ログイン</h1>
+
+        <!-- エラーメッセージ（login.phpから ?err=1 で制御） -->
+        <div id="alert" class="alert">
+          <i class="fas fa-exclamation-circle"></i> ユーザー名またはパスワードが違います。
+        </div>
+
+        <form id="loginForm" action="/emergency_dashboard/login.php" method="post">
+          <div class="form-group">
+            <label for="username">ユーザー名</label>
+            <input id="username" name="username" type="text" required autocomplete="username" autofocus>
+          </div>
+          
+          <div class="form-group">
+            <label for="password">パスワード</label>
+            <input id="password" name="password" type="password" required autocomplete="current-password">
+          </div>
+
+          <button id="submitBtn" type="submit">ログイン</button>
+        </form>
+
+        <footer>職員以外のアクセスは禁止されています<br>© 2025 横浜市消防局</footer>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // 二重送信防止
+  const form = document.getElementById('loginForm');
+  const btn = document.getElementById('submitBtn');
+  form.addEventListener('submit', ()=>{
+    btn.disabled = true;
+    btn.innerHTML = "<i class='fas fa-spinner fa-spin'></i> 認証中…";
+  });
+
+  // エラー表示（URL ?err=1 のときに表示）
+  const params = new URLSearchParams(location.search);
+  if(params.get('err') === '1'){
+    document.getElementById('alert').style.display = 'block';
+  }
+</script>
+</body>
+</html>
